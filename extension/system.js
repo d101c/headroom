@@ -1,5 +1,3 @@
-// What the computer is currently doing with each setting. Reads only, all
-// asynchronous; shared by the Shell side and the preferences.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
@@ -10,7 +8,7 @@ Gio._promisify(Gio.DBusProxy.prototype, 'call');
 const LOADER_NAME = 'org.scx.Loader';
 const LOADER_PATH = '/org/scx/Loader';
 
-export const Mode = {AUTO: 0, GAMING: 1, POWERSAVE: 2, LOWLATENCY: 3, SERVER: 4};
+const MODE_AUTO = 0;
 
 async function readText(path) {
     try {
@@ -21,7 +19,6 @@ async function readText(path) {
     }
 }
 
-/** The sched_ext scheduler loaded in the kernel, or null for the kernel's own. */
 export async function kernelScheduler() {
     const state = await readText('/sys/kernel/sched_ext/state');
     if (state === null)
@@ -32,7 +29,6 @@ export async function kernelScheduler() {
     return {supported: true, name: ops ? `scx_${ops.split('_')[0]}` : 'sched_ext'};
 }
 
-/** Swap areas, with zram ones told apart. */
 export async function swapAreas() {
     const text = await readText('/proc/swaps') ?? '';
     return text.split('\n').slice(1).filter(l => l).map(line => {
@@ -51,7 +47,6 @@ export function congestionControl() {
     return readText('/proc/sys/net/ipv4/tcp_congestion_control');
 }
 
-/** Highest x86-64 level the processor can run: 1 to 4, or 0 when unknown. */
 export async function cpuLevel() {
     const text = await readText('/proc/cpuinfo');
     const line = text?.split('\n').find(l => l.startsWith('flags'));
@@ -73,7 +68,6 @@ export async function cpuCount() {
     return Math.max(1, text.split('\n').filter(l => l.startsWith('processor')).length);
 }
 
-/** Host names of the package mirrors of an Ubuntu system, empty elsewhere. */
 export async function packageMirrors() {
     const text = await readText('/etc/apt/sources.list.d/ubuntu.sources') ?? '';
     const hosts = new Set();
@@ -85,7 +79,6 @@ export async function packageMirrors() {
     return [...hosts];
 }
 
-/** Client of scx_loader, the scheduler loader of the sched-ext project. */
 export class Loader {
     async _proxy() {
         this._dbus ??= await Gio.DBusProxy.new_for_bus(
@@ -96,7 +89,6 @@ export class Loader {
         return this._dbus;
     }
 
-    /** True when the service is installed, running or not. */
     async available() {
         try {
             const bus = await Gio.DBusProxy.new_for_bus(
@@ -114,11 +106,9 @@ export class Loader {
         }
     }
 
-    // Both calls make polkit ask for an administrator password, unless one
-    // was given in the last few minutes.
-    async start(name, mode = Mode.AUTO) {
+    async start(name) {
         const proxy = await this._proxy();
-        await proxy.call('SwitchScheduler', new GLib.Variant('(su)', [name, mode]),
+        await proxy.call('SwitchScheduler', new GLib.Variant('(su)', [name, MODE_AUTO]),
             Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION, -1, null);
     }
 

@@ -52,9 +52,12 @@ export default class HeadroomPreferences extends ExtensionPreferences {
         window.add(this._settingsPage());
         window.add(this._measurePage());
         window.connect('close-request', () => {
+            this._closed = true;
+            this._cancelMeasure?.();
             this._stopLoad();
             return false;
         });
+        this._closed = false;
         await this._refresh();
     }
 
@@ -84,8 +87,7 @@ export default class HeadroomPreferences extends ExtensionPreferences {
               'Turning it off here lasts until the next restart; what starts at boot is set in scx_loader\'s configuration.'),
         ]);
         this._schedulerSwitch = new Gtk.Switch({valign: Gtk.Align.CENTER});
-        // 'state-set' is also emitted when _refresh() shows the kernel's
-        // state: only a state that differs from it is a request.
+        // Also emitted by set_active() in _refresh().
         this._schedulerSwitch.connect('state-set', (_switch, state) => {
             if (state !== this._schedulerActive)
                 this._setScheduler(state);
@@ -202,6 +204,8 @@ export default class HeadroomPreferences extends ExtensionPreferences {
             System.kernelScheduler(), this._loader.available(), System.swapAreas(),
             System.congestionControl(), System.cpuLevel(), System.packageMirrors(),
         ]);
+        if (this._closed)
+            return;
 
         this._schedulerActive = scheduler.name !== null;
         this._schedulerSwitch.set_state(this._schedulerActive);
@@ -262,6 +266,8 @@ export default class HeadroomPreferences extends ExtensionPreferences {
         const result = await this._askShell();
         GLib.source_remove(tick);
         this._stopLoad();
+        if (this._closed)
+            return;
 
         if (result) {
             const [scheduler, swaps] = await Promise.all([System.kernelScheduler(), System.swapAreas()]);
@@ -278,16 +284,18 @@ export default class HeadroomPreferences extends ExtensionPreferences {
         this._restButton.sensitive = this._loadButton.sensitive = true;
     }
 
-    // The measurement runs inside the Shell, which is another process.
     _askShell() {
         return new Promise(resolve => {
             const id = GLib.uuid_string_random();
             let changed = 0, timeout = 0;
             const finish = value => {
                 this._settings.disconnect(changed);
-                GLib.source_remove(timeout);
+                if (timeout)
+                    GLib.source_remove(timeout);
+                this._cancelMeasure = null;
                 resolve(value);
             };
+            this._cancelMeasure = () => finish(null);
             changed = this._settings.connect('changed::probe-result', () => {
                 let result = null;
                 try {
@@ -299,6 +307,7 @@ export default class HeadroomPreferences extends ExtensionPreferences {
                     finish(result);
             });
             timeout = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, MEASURE_SECONDS + 15, () => {
+                timeout = 0;
                 finish(null);
                 return GLib.SOURCE_REMOVE;
             });

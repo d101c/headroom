@@ -1,6 +1,3 @@
-// Measures how late the Shell's main loop runs a timer that is due every
-// few milliseconds. A late timer means the loop was busy, or that the kernel
-// did not give the Shell a processor in time: both show up as a stutter.
 import GLib from 'gi://GLib';
 
 const PERIOD_MS = 4;
@@ -11,7 +8,6 @@ export class Probe {
         this._source = 0;
     }
 
-    /** Runs for `seconds`, then calls back with the summary. */
     start(seconds, done) {
         this.stop();
         const delays = [];
