@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: headroom\n"
+"PO-Revision-Date: 2026-12-17 10:00+0100\n"
+"Last-Translator: d101c\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Responsive Under Load"
+msgstr "Réactif sous charge"
+
+msgid "Explanations and Measurements"
+msgstr "Explications et mesures"
+
+msgid "Copy the command"
+msgstr "Copier la commande"
+
+msgid "%s GB"
+msgstr "%s Go"
+
+msgid "Settings"
+msgstr "Réglages"
+
+msgid "What makes a desktop stutter"
+msgstr "Pourquoi un bureau saccade"
+
+msgid "Rarely a lack of power: usually a queue that is badly ordered. Each setting below acts on one queue. Open a row to read what it does, then measure before and after on the Measure page."
+msgstr "Rarement par manque de puissance : le plus souvent à cause d’une file d’attente mal ordonnée. Chaque réglage ci-dessous agit sur une file. Dépliez une ligne pour lire ce qu’il fait, puis mesurez avant et après dans l’onglet Mesure."
+
+msgid "Settings that showed a gain"
+msgstr "Réglages dont le gain a été mesuré"
+
+msgid "Processor: who runs first"
+msgstr "Processeur : qui passe en premier"
+
+msgid "Programs take turns on the processor. The kernel gives every program a fair share, so when sixteen computations run, the desktop waits in line like the others."
+msgstr "Les programmes se partagent le processeur à tour de rôle. Le noyau donne à chacun une part égale : quand seize calculs tournent, le bureau fait la queue comme les autres."
+
+msgid "A sched_ext scheduler replaces that rule while the computer runs, without a restart. scx_lavd watches each task: one that wakes up often for a short job and that others wait for (the desktop, sound, the pointer) goes first; a computation that never pauses goes after."
+msgstr "Un ordonnanceur sched_ext remplace cette règle pendant que l’ordinateur tourne, sans redémarrage. scx_lavd observe chaque tâche : celle qui se réveille souvent pour un travail court et que d’autres attendent (le bureau, le son, le pointeur) passe devant ; un calcul qui ne s’arrête jamais passe après."
+
+msgid "If the scheduler fails, the kernel takes back its own at once. Turning it off here lasts until the next restart; what starts at boot is set in scx_loader's configuration."
+msgstr "Si l’ordonnanceur échoue, le noyau reprend aussitôt le sien. L’éteindre ici vaut jusqu’au prochain redémarrage ; ce qui est lancé au démarrage se règle dans la configuration de scx_loader."
+
+msgid "scx_loader is not installed. How to install it"
+msgstr "scx_loader n’est pas installé. Comment l’installer"
+
+msgid "Memory: what happens when it is full"
+msgstr "Mémoire : que se passe-t-il quand elle est pleine"
+
+msgid "When memory runs out, the kernel moves what is least used to the disk, and reading it back is slow. That is when a computer freezes for seconds."
+msgstr "Quand la mémoire manque, le noyau déplace vers le disque ce qui sert le moins, et le relire est lent. C’est là qu’un ordinateur se fige pendant des secondes."
+
+msgid "zram keeps that overflow in memory instead, compressed. Reading it back is many times faster than from a disk, at the price of a little processor time. The swap on disk stays as a second line."
+msgstr "zram garde ce trop-plein en mémoire, compressé. Le relire est bien plus rapide que depuis un disque, au prix d’un peu de temps processeur. L’espace d’échange sur disque reste en seconde ligne."
+
+msgid "It only matters when memory is nearly full: with plenty of free memory, nothing changes."
+msgstr "Cela ne compte que lorsque la mémoire est presque pleine : avec beaucoup de mémoire libre, rien ne change."
+
+msgid "Turn it on (takes effect at the next restart)"
+msgstr "L’activer (effet au prochain redémarrage)"
+
+msgid "Settings with a small or narrow gain"
+msgstr "Réglages au gain faible ou étroit"
+
+msgid "Shown so that you know what they are. None of them makes the desktop smoother."
+msgstr "Présentés pour que vous sachiez ce que c’est. Aucun ne rend le bureau plus fluide."
+
+msgid "Network: how fast to send"
+msgstr "Réseau : à quelle vitesse envoyer"
+
+msgid "Congestion control decides how fast this computer sends data. The usual rule (cubic) slows down when packets are lost; BBR measures the link and keeps its speed on a lossy line such as busy Wi-Fi."
+msgstr "Le contrôle de congestion décide à quelle vitesse cet ordinateur envoie ses données. La règle habituelle (cubic) ralentit dès que des paquets se perdent ; BBR mesure la ligne et garde sa vitesse sur une liaison à pertes, comme un Wi-Fi chargé."
+
+msgid "It acts only on what this computer sends: uploads, video calls, backups. Downloads do not change."
+msgstr "Il n’agit que sur ce que cet ordinateur envoie : téléversements, appels vidéo, sauvegardes. Les téléchargements ne changent pas."
+
+msgid "Turn it on"
+msgstr "L’activer"
+
+msgid "Packages built for recent processors"
+msgstr "Paquets compilés pour les processeurs récents"
+
+msgid "Most distributions build their programs for any 64-bit processor since 2003. A build for the x86-64-v3 level uses instructions added around 2013 (AVX2)."
+msgstr "La plupart des distributions compilent leurs programmes pour n’importe quel processeur 64 bits depuis 2003. Une compilation au niveau x86-64-v3 utilise des instructions ajoutées vers 2013 (AVX2)."
+
+msgid "The gain is a few percent in heavy computation such as compression, video or local AI, and none in how smooth the desktop feels. It replaces many packages: try it in a virtual machine first."
+msgstr "Le gain est de quelques pour cent en calcul lourd (compression, vidéo, IA locale), et nul sur la fluidité du bureau. Beaucoup de paquets sont remplacés : essayez d’abord dans une machine virtuelle."
+
+msgid "Turn it on (Ubuntu 25.10 and later)"
+msgstr "L’activer (Ubuntu 25.10 et suivantes)"
+
+msgid "Package mirror"
+msgstr "Miroir des paquets"
+
+msgid "Updates are downloaded from a mirror. One that is close to you can be several times faster; it changes how long updates take, nothing else."
+msgstr "Les mises à jour sont téléchargées depuis un miroir. Un miroir proche de vous peut être plusieurs fois plus rapide ; cela change la durée des mises à jour, rien d’autre."
+
+msgid "Choose it in Software & Updates, under \"Download from\"."
+msgstr "Choisissez-le dans Logiciels et mises à jour, sous « Télécharger depuis »."
+
+msgid "Why a password is asked"
+msgstr "Pourquoi un mot de passe est demandé"
+
+msgid "What happens when you flip the first switch"
+msgstr "Ce qui se passe quand vous basculez le premier interrupteur"
+
+msgid "Choosing who runs on the processor concerns every user of the computer, so the system reserves it to an administrator. The extension itself never runs as administrator and never sees your password."
+msgstr "Choisir qui passe sur le processeur concerne tous les utilisateurs de l’ordinateur : le système le réserve donc à un administrateur. L’extension elle-même ne tourne jamais en administrateur et ne voit jamais votre mot de passe."
+
+msgid "It sends a request to scx_loader, a system service. That service asks polkit, the part of the system that shows the password window, whether you are allowed. The answer is remembered for a few minutes."
+msgstr "Elle envoie une demande à scx_loader, un service du système. Ce service demande à polkit, la partie du système qui affiche la fenêtre de mot de passe, si vous y êtes autorisé. La réponse est retenue quelques minutes."
+
+msgid "The other settings are not changed by the extension: it shows the command, and you run it yourself in a terminal."
+msgstr "Les autres réglages ne sont pas modifiés par l’extension : elle affiche la commande, et vous la lancez vous-même dans un terminal."
+
+msgid "Measure"
+msgstr "Mesure"
+
+msgid "Before and after"
+msgstr "Avant et après"
+
+msgid "For %d seconds the desktop sets itself an alarm every 4 milliseconds and notes how late each one rings. An alarm more than 8 ms late is counted as a hold-up: at 60 images per second, that is a frame at risk. Measure, change one setting, measure again."
+msgstr "Pendant %d secondes, le bureau se donne un réveil toutes les 4 millisecondes et note le retard de chacun. Un réveil en retard de plus de 8 ms compte comme un blocage : à 60 images par seconde, c’est une image menacée. Mesurez, changez un réglage, mesurez à nouveau."
+
+msgid "At rest"
+msgstr "Au repos"
+
+msgid "Leave the computer alone during the measurement."
+msgstr "Ne touchez pas à l’ordinateur pendant la mesure."
+
+msgid "Under load"
+msgstr "Sous charge"
+
+msgid "Starts two computations per processor thread, then stops them. The fan will speed up."
+msgstr "Lance deux calculs par fil du processeur, puis les arrête. Le ventilateur va accélérer."
+
+msgid "Results"
+msgstr "Résultats"
+
+msgid "Clear"
+msgstr "Effacer"
+
+msgid "Not possible: this kernel has no sched_ext"
+msgstr "Impossible : ce noyau n’a pas sched_ext"
+
+msgid "Active: %s"
+msgstr "Actif : %s"
+
+msgid "Off: the kernel's own scheduler is running"
+msgstr "Éteint : l’ordonnanceur du noyau est en service"
+
+msgid "Active: %s of compressed swap"
+msgstr "Actif : %s d’échange compressé"
+
+msgid "Off: the overflow goes to the disk"
+msgstr "Éteint : le trop-plein part sur le disque"
+
+msgid "Active: BBR"
+msgstr "Actif : BBR"
+
+msgid "Off: %s is in use"
+msgstr "Éteint : %s est en service"
+
+msgid "This processor can run x86-64-v%d packages"
+msgstr "Ce processeur accepte les paquets x86-64-v%d"
+
+msgid "This processor cannot run them"
+msgstr "Ce processeur ne les accepte pas"
+
+msgid "In use: %s"
+msgstr "Utilisé : %s"
+
+msgid "No answer from the desktop: is the extension turned on?"
+msgstr "Pas de réponse du bureau : l’extension est-elle activée ?"
+
+msgid "Nothing measured yet"
+msgstr "Aucune mesure pour l’instant"
+
+msgid "%d hold-ups, longest %s ms"
+msgstr "%d blocages, le plus long %s ms"
+
+msgid "under load"
+msgstr "sous charge"
+
+msgid "at rest"
+msgstr "au repos"
+
+msgid "kernel scheduler"
+msgstr "ordonnanceur du noyau"
+
+msgid "zram on"
+msgstr "zram actif"
+
+msgid "zram off"
+msgstr "zram éteint"
+
+msgid "99 %% under %s ms"
+msgstr "99 %% sous %s ms"

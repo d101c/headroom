@@ -114,18 +114,6 @@ export class Loader {
         }
     }
 
-    async supported() {
-        try {
-            const proxy = await this._proxy();
-            const reply = await proxy.call('org.freedesktop.DBus.Properties.Get',
-                new GLib.Variant('(ss)', [LOADER_NAME, 'SupportedSchedulers']),
-                Gio.DBusCallFlags.NO_AUTO_START, -1, null);
-            return reply.deepUnpack()[0].deepUnpack();
-        } catch {
-            return [];
-        }
-    }
-
     // Both calls make polkit ask for an administrator password, unless one
     // was given in the last few minutes.
     async start(name, mode = Mode.AUTO) {

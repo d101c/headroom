@@ -89,8 +89,8 @@ export default class HeadroomPreferences extends ExtensionPreferences {
             return true;
         });
         this._schedulerRow.add_suffix(this._schedulerSwitch);
-        this._loaderHelp = commandRow(_('scx_loader is missing. It comes from the sched-ext project'),
-            'https://github.com/sched-ext/scx-loader');
+        this._loaderHelp = commandRow(_('scx_loader is not installed. How to install it'),
+            'https://github.com/d101c/headroom#installing-the-scheduler');
         this._schedulerRow.add_row(this._loaderHelp);
         main.add(this._schedulerRow);
 
