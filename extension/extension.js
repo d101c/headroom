@@ -59,7 +59,12 @@ export default class HeadroomExtension extends Extension {
 
         this._menu = toggle.menu;
         this._switch = new PopupMenu.PopupSwitchMenuItem(_('Responsive Under Load'), false);
-        this._switch.connect('toggled', (_item, state) => this._setScheduler(state));
+        // 'toggled' is also emitted when the state is set from _refresh():
+        // only a state that differs from the kernel's is a request.
+        this._switch.connect('toggled', (_item, state) => {
+            if (state !== this._active)
+                this._setScheduler(state);
+        });
         this._details = new PopupMenu.PopupMenuItem(_('Explanations and Measurements'));
         this._details.connect('activate', () => this.openPreferences());
         this._separator = new PopupMenu.PopupSeparatorMenuItem();
@@ -79,7 +84,8 @@ export default class HeadroomExtension extends Extension {
         const [scheduler, available] = await Promise.all([kernelScheduler(), this._loader.available()]);
         if (!this._switch)
             return;
-        this._switch.setToggleState(scheduler.name !== null);
+        this._active = scheduler.name !== null;
+        this._switch.setToggleState(this._active);
         this._switch.setSensitive(scheduler.supported && available);
     }
 
