@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.headroom" path="/org/gnome/shell/extensions/headroom/">
+    <key name="scheduler" type="s">
+      <default>'scx_lavd'</default>
+      <summary>Scheduler started by the toggle</summary>
+    </key>
+    <key name="probe-request" type="(su)">
+      <default>('', 0)</default>
+      <summary>Measurement asked by the preferences: identifier and duration in seconds</summary>
+    </key>
+    <key name="probe-result" type="s">
+      <default>''</default>
+      <summary>Last measurement, as JSON</summary>
+    </key>
+    <key name="history" type="as">
+      <default>[]</default>
+      <summary>Kept measurements, as JSON</summary>
+    </key>
+  </schema>
+</schemalist>
