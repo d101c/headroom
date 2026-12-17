@@ -3,6 +3,7 @@
 # session: enable, a measurement, the preferences window, disable, enable again.
 # Fails on any line of the Shell's log that names the extension.
 set -u
+START="$(date "+%Y-%m-%d %H:%M:%S")"
 R="$(cd "$(dirname "$0")/.." && pwd)"; U=headroom@griffit.gmail.com
 T=$(mktemp -d /tmp/headroom.XXXX); mkdir -p "$T/rt" "$T/data/gnome-shell/extensions/$U"; chmod 700 "$T/rt"
 unzip -q "$R/$U.shell-extension.zip" -d "$T/data/gnome-shell/extensions/$U"
@@ -27,7 +28,10 @@ env -u WAYLAND_DISPLAY -u DISPLAY -u DBUS_SESSION_BUS_ADDRESS -u LD_LIBRARY_PATH
 grep -E "^ +(State|Enabled)|^probe:" "$T/session.log"
 grep -E "JS ERROR|prefs.js|system.js" "$T/session.log" | head -20
 grep -E "^menu:" "$T/session.log"
+# Showing the state must never be taken for a request to the loader.
+after=$(journalctl -b --no-pager --since "$START" | grep -c "Got event to switch scheduler\|Got event to stop")
+echo "loader requests during the test: $after"
 echo "--- log lines naming the extension or a JS error:"
 grep -i -E "headroom|JS ERROR|SyntaxError|TypeError|ReferenceError" "$T/shell.log" | head -20
 bad=$(cat "$T/shell.log" "$T/session.log" | grep -c -E "JS ERROR|Extension headroom@"); rm -rf "$T"
-[ "$bad" = 0 ] && echo "PASS" || { echo "FAIL"; exit 1; }
+[ "$bad" = 0 ] && [ "$after" = 0 ] && echo "PASS" || { echo "FAIL"; exit 1; }

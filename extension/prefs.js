@@ -84,8 +84,11 @@ export default class HeadroomPreferences extends ExtensionPreferences {
               'Turning it off here lasts until the next restart; what starts at boot is set in scx_loader\'s configuration.'),
         ]);
         this._schedulerSwitch = new Gtk.Switch({valign: Gtk.Align.CENTER});
+        // 'state-set' is also emitted when _refresh() shows the kernel's
+        // state: only a state that differs from it is a request.
         this._schedulerSwitch.connect('state-set', (_switch, state) => {
-            this._setScheduler(state);
+            if (state !== this._schedulerActive)
+                this._setScheduler(state);
             return true;
         });
         this._schedulerRow.add_suffix(this._schedulerSwitch);
@@ -200,8 +203,9 @@ export default class HeadroomPreferences extends ExtensionPreferences {
             System.congestionControl(), System.cpuLevel(), System.packageMirrors(),
         ]);
 
-        this._schedulerSwitch.set_state(scheduler.name !== null);
-        this._schedulerSwitch.set_active(scheduler.name !== null);
+        this._schedulerActive = scheduler.name !== null;
+        this._schedulerSwitch.set_state(this._schedulerActive);
+        this._schedulerSwitch.set_active(this._schedulerActive);
         this._schedulerSwitch.sensitive = scheduler.supported && available;
         this._loaderHelp.visible = scheduler.supported && !available;
         if (!scheduler.supported)
